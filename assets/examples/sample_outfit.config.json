@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "project": {
+    "id": "sample_outfit",
+    "title": "示例模型 · 示例配色",
+    "panel_title": "示例模型 · 换装",
+    "panel_category": "示例换装",
+    "control_object": "示例-换装控制",
+    "output_basename": "示例模型换装",
+    "panel_script_name": "pmx_outfit_panel.py",
+    "launcher_name": "启动示例换装.cmd",
+    "readme_name": "示例换装_说明.txt",
+    "preview_name": "示例换装_界面预览.png"
+  },
+  "ui": {
+    "full_button": "全装",
+    "full_icon": "LOOP_BACK",
+    "status_full": "原装全装",
+    "status_custom": "逐件自定义",
+    "status_preset_suffix": "（一键预设）",
+    "independent_prefix": " ＋ ",
+    "preset_section_title": "整体形态",
+    "preset_section_icon": "OUTLINER_OB_GROUP_INSTANCE",
+    "preset_row_scale": 1.25,
+    "locked_box": "预设模式：逐件开关已锁定",
+    "locked_icon": "LOCKED",
+    "expand_label": "转为逐件调整",
+    "expand_icon": "MODIFIER",
+    "reset_label": "全部恢复默认",
+    "reset_icon": "FILE_REFRESH",
+    "status_icon": "INFO",
+    "tip_icon": "INFO",
+    "locked_tip_icon": "DOT",
+    "tips": [
+      "提示：互斥项自动互斥；按 N 可收起侧栏。"
+    ],
+    "locked_tip": "逐件微调请先点“转为逐件调整”。",
+    "row_scale": 1.06
+  },
+  "groups": [
+    {
+      "id": "clothing",
+      "title": "服装（逐件开关）",
+      "icon": "MOD_CLOTH",
+      "columns": 2,
+      "lock_in_preset": true
+    },
+    {
+      "id": "accessory",
+      "title": "配饰（逐件开关）",
+      "icon": "SOLO_ON",
+      "columns": 2,
+      "lock_in_preset": true
+    },
+    {
+      "id": "material",
+      "title": "材质（可与任意形态叠加）",
+      "icon": "MATERIAL",
+      "columns": 1,
+      "lock_in_preset": false
+    }
+  ],
+  "presets": [
+    {
+      "key": "一键轻装战衣",
+      "label": "轻装战衣",
+      "icon": "MOD_CLOTH",
+      "expand": [
+        "脱外衣",
+        "脱内裙",
+        "脱上衣"
+      ],
+      "description": "一键隐藏外衣、内裙、上衣与肩袖，切换轻装战衣形态；与逐件开关互斥，可“转为逐件调整”。"
+    },
+    {
+      "key": "一键素体形态",
+      "label": "素体形态",
+      "icon": "USER",
+      "expand": [
+        "脱外衣",
+        "脱内裙",
+        "脱上衣",
+        "脱内层连体衣",
+        "脱长袖换裸手",
+        "脱天翼高跟鞋",
+        "去角头饰",
+        "去羽翼头饰",
+        "去蕾丝眼罩",
+        "去爱心耳坠",
+        "去手环饰品",
+        "去颈部项圈",
+        "去水晶枝条"
+      ],
+      "description": "一键隐藏全部服装/配饰/高跟鞋并显示裸手赤足；与逐件开关互斥，可“转为逐件调整”（忠实保留原生行为：不隐藏悬浮光环头饰）。"
+    }
+  ],
+  "preset_priority": [
+    "一键素体形态",
+    "一键轻装战衣"
+  ],
+  "toggles": [
+    {
+      "key": "脱外衣",
+      "label": "脱外衣",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏白紫战斗披风外衣"
+    },
+    {
+      "key": "切换背领外衣",
+      "label": "切换背领外衣",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "将白紫长披风切换为背领变体"
+    },
+    {
+      "key": "脱内裙",
+      "label": "脱内裙",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏蓝紫层叠内裙"
+    },
+    {
+      "key": "脱上衣",
+      "label": "脱上衣",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "同时隐藏战斗服上衣与上衣肩袖"
+    },
+    {
+      "key": "脱上衣袖子",
+      "label": "脱上衣袖子",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "单独隐藏上衣肩袖"
+    },
+    {
+      "key": "连体衣镂空",
+      "label": "连体衣镂空",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏下身覆片，切换镂空连体战衣"
+    },
+    {
+      "key": "脱内层连体衣",
+      "label": "脱内层连体衣",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏内层连体战衣及胸口覆片"
+    },
+    {
+      "key": "脱长袖换裸手",
+      "label": "脱长袖换裸手",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏暗紫长袖手套并显示素体裸手"
+    },
+    {
+      "key": "脱天翼高跟鞋",
+      "label": "脱天翼高跟鞋",
+      "group": "clothing",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏天翼水晶高跟鞋，露出素体赤足"
+    },
+    {
+      "key": "去角头饰",
+      "label": "去角头饰",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏暗紫双角头饰"
+    },
+    {
+      "key": "去羽翼头饰",
+      "label": "去羽翼头饰",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏羽翼头饰"
+    },
+    {
+      "key": "去悬浮头环",
+      "label": "去悬浮头环",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏头顶悬浮光环"
+    },
+    {
+      "key": "去蕾丝眼罩",
+      "label": "去蕾丝眼罩",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏菱格蕾丝眼罩"
+    },
+    {
+      "key": "去爱心耳坠",
+      "label": "去爱心耳坠",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏爱心链条耳坠"
+    },
+    {
+      "key": "去手环饰品",
+      "label": "去手环饰品",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏星翼手环"
+    },
+    {
+      "key": "去颈部项圈",
+      "label": "去颈部项圈",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "隐藏颈部项圈饰品"
+    },
+    {
+      "key": "去水晶枝条",
+      "label": "去水晶枝条",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "同时隐藏胸部枝条、胸晶、胸心粉晶与腿部水晶"
+    },
+    {
+      "key": "去腿部水晶",
+      "label": "去腿部水晶",
+      "group": "accessory",
+      "icon": "NONE",
+      "gated_by_presets": true,
+      "description": "单独隐藏腿部水晶枝条"
+    },
+    {
+      "key": "透明水晶躯体",
+      "label": "透明水晶躯体",
+      "group": "material",
+      "icon": "NONE",
+      "gated_by_presets": false,
+      "description": "将素体躯干/手/足切换为半透明水晶质感，透出内部发光水晶枝条"
+    }
+  ],
+  "exclusive_groups": [
+    [
+      "切换背领外衣",
+      "脱外衣"
+    ],
+    [
+      "脱上衣",
+      "脱上衣袖子"
+    ],
+    [
+      "脱内层连体衣",
+      "连体衣镂空"
+    ],
+    [
+      "去水晶枝条",
+      "去腿部水晶"
+    ]
+  ],
+  "ignore_morphs": [],
+  "studio": {
+    "enabled": true,
+    "camera": {
+      "location": [
+        0.57,
+        -3.55,
+        0.86
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.78
+      ],
+      "lens": 66,
+      "resolution": [
+        800,
+        1200
+      ],
+      "samples": 32
+    },
+    "world": {
+      "color": [
+        0.14,
+        0.15,
+        0.18
+      ],
+      "strength": 0.45
+    },
+    "ground": {
+      "color": [
+        0.095,
+        0.105,
+        0.125
+      ],
+      "roughness": 0.72
+    },
+    "lights": [
+      {
+        "name": "主光",
+        "location": [
+          1.7,
+          -2.6,
+          2.5
+        ],
+        "energy": 240,
+        "size": 2.2,
+        "color": [
+          1.0,
+          0.97,
+          0.94
+        ],
+        "target": [
+          0,
+          0,
+          0.85
+        ]
+      },
+      {
+        "name": "辅光",
+        "location": [
+          -2.2,
+          -2.4,
+          1.5
+        ],
+        "energy": 100,
+        "size": 2.5,
+        "color": [
+          0.9,
+          0.95,
+          1.0
+        ],
+        "target": [
+          0,
+          0,
+          0.85
+        ]
+      },
+      {
+        "name": "轮廓光",
+        "location": [
+          0.3,
+          2.6,
+          2.2
+        ],
+        "energy": 260,
+        "size": 1.8,
+        "color": [
+          0.95,
+          0.97,
+          1.0
+        ],
+        "target": [
+          0,
+          0,
+          0.85
+        ]
+      }
+    ],
+    "view_transform": "Standard",
+    "look": "None"
+  },
+  "preview_states": [
+    {
+      "name": "全装",
+      "file": "state_full.png",
+      "on": []
+    },
+    {
+      "name": "轻装战衣",
+      "file": "state_preset_1.png",
+      "on": [
+        "一键轻装战衣"
+      ]
+    },
+    {
+      "name": "素体形态",
+      "file": "state_preset_2.png",
+      "on": [
+        "一键素体形态"
+      ]
+    },
+    {
+      "name": "背领变体",
+      "file": "state_backcollar.png",
+      "on": [
+        "切换背领外衣"
+      ]
+    },
+    {
+      "name": "去全部配饰",
+      "file": "state_no_accessories.png",
+      "on": [
+        "去角头饰",
+        "去羽翼头饰",
+        "去悬浮头环",
+        "去蕾丝眼罩",
+        "去爱心耳坠",
+        "去手环饰品",
+        "去颈部项圈",
+        "去水晶枝条",
+        "脱天翼高跟鞋"
+      ]
+    },
+    {
+      "name": "透明水晶躯体（轻装）",
+      "file": "state_translucent_light.png",
+      "on": [
+        "一键轻装战衣",
+        "透明水晶躯体"
+      ]
+    }
+  ],
+  "docs": {
+    "extra_notes": [
+      "原生「一键素体形态」本身不隐藏「悬浮光环头饰」，本文件忠实保留该行为；需要去掉请单独开「去悬浮头环」。",
+      "「透明水晶躯体」独立于预设，可与任意形态叠加：素体躯干/赤足/裸手的 alpha 由 1.0 降为 0.55（裸手未显示时为越界负值，会被钳制为 0，需先用“脱长袖换裸手”或素体预设露出裸手）。",
+      "四组互斥关系同时开启时按固定优先级只生效一次：背领变体 > 脱外衣；脱上衣 > 脱上衣袖子；脱内层连体衣 > 连体衣镂空；去水晶枝条 > 去腿部水晶。"
+    ],
+    "credits": [
+      "模型底模：示例原作 / 示例底模作者",
+      "服装 MOD：示例 MOD 作者",
+      "PMX 移植：示例移植者",
+      "版权归示例版权方所有；禁止商用与二次配布，详见原压缩包 readme.txt。"
+    ]
+  }
+}
